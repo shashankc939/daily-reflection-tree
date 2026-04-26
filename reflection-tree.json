@@ -1,0 +1,55 @@
+{
+  "nodes": [
+    {"id":"START","type":"start","text":"Good evening. Let’s take a moment to look at your day."},
+
+    {"id":"A1_Q1","parent":"START","type":"question","text":"How would you describe your day overall?","options":["Productive","Challenging","Mixed","Frustrating"]},
+
+    {"id":"A1_D1","parent":"A1_Q1","type":"decision","rules":{
+      "Productive":"A1_Q2_HIGH",
+      "Mixed":"A1_Q2_HIGH",
+      "Challenging":"A1_Q2_LOW",
+      "Frustrating":"A1_Q2_LOW"
+    }},
+
+    {"id":"A1_Q2_HIGH","parent":"A1_D1","type":"question","text":"What contributed most to things going well?","options":["My preparation","Team support","Adaptability","Luck"],"signal":"axis1:internal"},
+
+    {"id":"A1_Q2_LOW","parent":"A1_D1","type":"question","text":"When things didn’t go as planned, what was your response?","options":["Tried to control what I could","Waited for help","Felt stuck","Pushed through"],"signal":"axis1:external"},
+
+    {"id":"A1_R1","parent":"A1_Q2_HIGH","type":"reflection","text":"You recognized your role in what worked. That shows a strong sense of agency."},
+
+    {"id":"A1_R2","parent":"A1_Q2_LOW","type":"reflection","text":"It felt like things were outside your control today. But even small choices matter more than they seem."},
+
+    {"id":"BRIDGE_1","parent":"A1_R1","type":"bridge","text":"Now let’s shift from how things happened to what you contributed today.","next":"A2_Q1"},
+    {"id":"BRIDGE_1B","parent":"A1_R2","type":"bridge","text":"Now let’s shift from how things happened to what you contributed today.","next":"A2_Q1"},
+
+    {"id":"A2_Q1","type":"question","text":"Think about one moment today. What best describes it?","options":["Helped someone","Did extra work","Expected recognition","Felt others didn’t contribute"]},
+
+    {"id":"A2_D1","parent":"A2_Q1","type":"decision","rules":{
+      "Helped someone":"A2_Q2_HIGH",
+      "Did extra work":"A2_Q2_HIGH",
+      "Expected recognition":"A2_Q2_LOW",
+      "Felt others didn’t contribute":"A2_Q2_LOW"
+    }},
+
+    {"id":"A2_Q2_HIGH","parent":"A2_D1","type":"question","text":"What motivated your contribution?","options":["Team success","Personal growth","Responsibility","Habit"],"signal":"axis2:contribution"},
+
+    {"id":"A2_Q2_LOW","parent":"A2_D1","type":"question","text":"What felt missing today?","options":["Recognition","Support","Fairness","Clarity"],"signal":"axis2:entitlement"},
+
+    {"id":"A2_R1","parent":"A2_Q2_HIGH","type":"reflection","text":"You focused on contributing. That builds trust and long-term value."},
+
+    {"id":"A2_R2","parent":"A2_Q2_LOW","type":"reflection","text":"It’s natural to expect fairness. But contribution often creates the recognition we seek."},
+
+    {"id":"BRIDGE_2","parent":"A2_R1","type":"bridge","text":"Now let’s look at perspective — beyond just yourself.","next":"A3_Q1"},
+    {"id":"BRIDGE_2B","parent":"A2_R2","type":"bridge","text":"Now let’s look at perspective — beyond just yourself.","next":"A3_Q1"},
+
+    {"id":"A3_Q1","type":"question","text":"When you think about today’s challenges, who comes to mind?","options":["Only me","My team","A colleague","Customers"]},
+
+    {"id":"A3_Q2","parent":"A3_Q1","type":"question","text":"How did you respond to others today?","options":["Focused on myself","Collaborated","Supported someone","Considered impact"],"signal":"axis3:radius"},
+
+    {"id":"A3_R1","parent":"A3_Q2","type":"reflection","text":"Expanding your perspective helps reduce stress and builds deeper meaning in work."},
+
+    {"id":"SUMMARY","parent":"A3_R1","type":"summary","text":"Today reflected how you handled control, contribution, and perspective. Small shifts in these areas can significantly change your experience."},
+
+    {"id":"END","parent":"SUMMARY","type":"end","text":"Good work reflecting. See you tomorrow."}
+  ]
+}
